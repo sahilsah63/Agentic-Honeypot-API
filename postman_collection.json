@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "Agentic Honeypot API",
+    "description": "Collection for testing the Agentic Honeypot Scam Detection API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "your-secret-api-key-here",
+      "type": "string"
+    },
+    {
+      "key": "session_id",
+      "value": "test-session-001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "Root Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "Detailed Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scam Detection",
+      "item": [
+        {
+          "name": "Bank Fraud - First Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"{{session_id}}\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Your bank account will be blocked today. Verify immediately by calling 9876543210.\",\n    \"timestamp\": \"2026-01-21T10:15:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        },
+        {
+          "name": "Bank Fraud - Follow-up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"{{session_id}}\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Share your UPI ID and OTP to avoid account suspension. Time is running out!\",\n    \"timestamp\": \"2026-01-21T10:17:10Z\"\n  },\n  \"conversationHistory\": [\n    {\n      \"sender\": \"scammer\",\n      \"text\": \"Your bank account will be blocked today. Verify immediately.\",\n      \"timestamp\": \"2026-01-21T10:15:30Z\"\n    },\n    {\n      \"sender\": \"user\",\n      \"text\": \"Why will my account be blocked?\",\n      \"timestamp\": \"2026-01-21T10:16:10Z\"\n    }\n  ],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        },
+        {
+          "name": "UPI Fraud Scenario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"upi-test-001\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Congratulations! You won ₹50,000 cashback. Send ₹1 to scammer@paytm to verify and claim your prize.\",\n    \"timestamp\": \"2026-01-21T10:20:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"WhatsApp\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        },
+        {
+          "name": "Phishing Link Scenario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"phish-test-001\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Your account security needs verification. Click here immediately: http://fake-bank-login.xyz/verify\",\n    \"timestamp\": \"2026-01-21T10:25:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"Email\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        },
+        {
+          "name": "Government Impersonation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"govt-test-001\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"This is Income Tax Department. Your PAN will be blocked due to pending verification. Update KYC urgently.\",\n    \"timestamp\": \"2026-01-21T10:30:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Session Management",
+      "item": [
+        {
+          "name": "Get Session Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/session/{{session_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "session", "{{session_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/session/{{session_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "session", "{{session_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication Tests",
+      "item": [
+        {
+          "name": "Invalid API Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "wrong-api-key",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"auth-test-001\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Test message\",\n    \"timestamp\": \"2026-01-21T10:15:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        },
+        {
+          "name": "Missing API Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"auth-test-002\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Test message\",\n    \"timestamp\": \"2026-01-21T10:15:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/conversation",
+              "host": ["{{base_url}}"],
+              "path": ["api", "conversation"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

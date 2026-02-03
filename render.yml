@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: agentic-honeypot
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "bash start.sh"
+    envVars:
+      - key: HONEYPOT_API_KEY
+        value: my-super-secret-key-12345
